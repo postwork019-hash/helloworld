@@ -4,123 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Мой первый сайт</title>
-<style>
-  :root {
-    --bg1: #eaf2ff;
-    --bg2: #bcd4ff;
-    --bg3: #6c9bff;
-    --text: #0b1f4d;
-    --muted: #2f4a86;
-    --card: rgba(255,255,255,.55);
-    --border: rgba(255,255,255,.7);
-    --btn1: #2f6bff;
-    --btn2: #5aa2ff;
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg1: #0a1330;
-      --bg2: #14307a;
-      --bg3: #2f6bff;
-      --text: #f2f6ff;
-      --muted: #b6c8f5;
-      --card: rgba(255,255,255,.08);
-      --border: rgba(255,255,255,.18);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg1: #0a1330;
-    --bg2: #14307a;
-    --bg3: #2f6bff;
-    --text: #f2f6ff;
-    --muted: #b6c8f5;
-    --card: rgba(255,255,255,.08);
-    --border: rgba(255,255,255,.18);
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html { height: 100%; }
-  body {
-    min-height: 100%;
-    font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: var(--text);
-    background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 55%, var(--bg3) 100%);
-    background-attachment: fixed;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    overflow-x: hidden;
-  }
-  .orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(70px);
-    opacity: .55;
-    pointer-events: none;
-  }
-  .orb.a { width: 340px; height: 340px; background: var(--bg3); top: -100px; left: -80px; }
-  .orb.b { width: 300px; height: 300px; background: #8fd0ff; bottom: -90px; right: -60px; }
-  main {
-    position: relative;
-    max-width: 640px;
-    width: 100%;
-    text-align: center;
-    padding: 64px 32px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 28px;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 20px 60px rgba(20,48,122,.18);
-  }
-  .tag {
-    display: inline-block;
-    font-size: 13px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-  h1 {
-    font-size: clamp(36px, 8vw, 64px);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -.02em;
-    background: linear-gradient(120deg, var(--text), var(--btn1) 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  p {
-    margin-top: 20px;
-    font-size: 18px;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-  .btn {
-    display: inline-block;
-    margin-top: 36px;
-    padding: 14px 32px;
-    border: 0;
-    border-radius: 999px;
-    font: inherit;
-    font-weight: 600;
-    color: #fff;
-    background: linear-gradient(120deg, var(--btn1), var(--btn2));
-    box-shadow: 0 10px 24px rgba(47,107,255,.35);
-    cursor: pointer;
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(47,107,255,.45); }
-  #msg {
-    min-height: 1.6em;
-    margin-top: 18px;
-    font-size: 16px;
-    color: var(--muted);
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="orb a"></div>
@@ -129,16 +13,7 @@
     <span class="tag">Добро пожаловать</span>
     <h1>Это мой первый сайт</h1>
     <p>Скромное начало чего-то большего. Здесь пока тихо и просто, но всё только начинается.</p>
-    <button class="btn" id="hi">Сказать привет</button>
-    <div id="msg"></div>
+    <a class="btn" href="hello.html">Сказать привет</a>
   </main>
-<script>
-  var n = 0;
-  var phrases = ["Привет! Рад, что вы заглянули ✨", "Спасибо, что зашли!", "Скоро здесь будет больше интересного", "Первый шаг сделан 🚀"];
-  document.getElementById("hi").addEventListener("click", function () {
-    document.getElementById("msg").textContent = phrases[n % phrases.length];
-    n++;
-  });
-</script>
 </body>
 </html>
